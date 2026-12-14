@@ -587,7 +587,10 @@
       btn.disabled = true; msg.className = "form__msg"; msg.textContent = "Enviando…";
       try {
         const datos = new URLSearchParams();
-        for (const [campo, entry] of Object.entries(gf.campos)) if (f[campo] && f[campo].value) datos.append(entry, f[campo].value.trim());
+        for (const [campo, entry] of Object.entries(gf.campos)) {
+          const v = campo === "_tipo" ? f.getAttribute("name") : (f[campo] && f[campo].value.trim());
+          if (v) datos.append(entry, v);
+        }
         await fetch(gf.url, { method: "POST", mode: "no-cors", body: datos });
         evento(nombreEvento, { marca: f.marca.value.trim() });
         f.reset(); msg.className = "form__msg ok"; msg.textContent = ok;

@@ -7,14 +7,14 @@ Percha es un buscador de ropa: junta las prendas de todas las marcas, con foto, 
 | `sitio/` | **La página.** Es lo que se publica. |
 | `sitio/marcas.json` | La lista de marcas. Acá agregás y editás marcas. |
 | `sitio/productos.json` | Las prendas. **No se edita a mano**: lo genera el recolector. |
-| `sitio/config.js` | Acá pegás los códigos de Google Analytics y Supabase. |
+| `sitio/config.js` | Códigos de Google Analytics, del Google Form y (opcional) Supabase. |
 | `scraper/scrape.js` | El recolector. |
 | `.github/workflows/` | La orden para que GitHub corra el recolector todos los días. |
 | `actualizar-ahora.bat` | Corre el recolector en tu compu (tarda unos 10 minutos). |
 | `ver-local.bat` | Doble clic para ver la página en tu compu. |
 | `supabase.sql` | El código que se pega en Supabase para las estrellas. |
 
-Seguí los pasos en orden. Todo es gratis.
+Todo es gratis. Los pasos 2, 3 y 5 ya están hechos.
 
 ---
 
@@ -28,78 +28,33 @@ Para traer precios y stock nuevos a mano, hacé doble clic en **`actualizar-ahor
 
 ---
 
-## Paso 2 · Publicarla con actualización automática (15 minutos, una sola vez)
+## Paso 2 · Publicación (YA ESTÁ HECHO)
 
-Se usan dos servicios gratis:
-- **GitHub** guarda la página y corre el recolector **todos los días a las 6 de la mañana**.
-- **Netlify** la publica, y cada vez que GitHub trae precios nuevos la actualiza sola.
+La página está online en **https://marcofsidoti-alt.github.io/percha/**
 
-### 2.1 · Subir la carpeta a GitHub
+- **GitHub** guarda la página (repositorio `marcofsidoti-alt/percha`, público) y la publica con **GitHub Pages**. Es gratis y sin límite de visitas práctico.
+- Todos los días a las **6 de la mañana** GitHub corre el recolector, actualiza precios y stock y vuelve a publicar solo.
+- Para correrlo a mano: en github.com, pestaña **Actions → Actualizar y publicar → Run workflow**. Tarda unos 10 minutos.
+- Si alguna vez sale una cruz roja, entrá y fijate qué tienda falló. Si una tienda falla, la página conserva sus prendas del día anterior.
 
-1. Creá una cuenta en **https://github.com/signup**.
-2. Instalá **GitHub Desktop** desde **https://desktop.github.com** e iniciá sesión con esa cuenta.
-3. En GitHub Desktop: **File → Add local repository** y elegí la carpeta **`pagina percha`** (la del escritorio, entera). Va a decir que no es un repositorio: tocá **create a repository** y después **Create repository**.
-4. Arriba, tocá **Publish repository**. Podés dejarlo como **privado** (Keep this code private) y tocá **Publish**.
+### Cómo subir un cambio
 
-### 2.2 · Prender la actualización diaria
+Desde la carpeta `pagina percha`, con GitHub Desktop (**File → Add local repository**, elegí la carpeta) o pidiéndoselo a Claude:
+1. **Fetch origin / Pull** primero, para bajar los precios que trajo el robot ese día.
+2. Hacés el cambio, escribís un resumen, **Commit to main** y **Push origin**.
+3. En 1 minuto está online.
 
-5. Entrá a tu repositorio en **github.com**. En la pestaña **Actions**, si aparece un botón verde para habilitar los workflows, tocalo.
-6. A la izquierda, entrá a **Actualizar productos → Run workflow → Run workflow**. Así lo probás sin esperar al día siguiente. Tarda unos 10 minutos y cuando termina aparece con una tilde verde.
+### Formularios (sugerir marca y avisar drop)
 
-Desde ahí corre solo todos los días. Si alguna vez sale una cruz roja, entrá y fijate qué tienda falló. Si una tienda falla, la página conserva sus prendas del día anterior.
-
-### 2.3 · Publicarla en Netlify
-
-7. Entrá a **https://app.netlify.com/signup** y registrate **con tu cuenta de GitHub**.
-8. Tocá **Add new project → Import an existing project → GitHub**, autorizá y elegí el repositorio `pagina percha`.
-9. No cambies nada: el archivo `netlify.toml` ya le dice que publique la carpeta `sitio`. Tocá **Deploy**.
-10. Te da una dirección del tipo `https://nombre-raro-123.netlify.app`. Para cambiarla: **Project configuration → General → Change project name** y poné, por ejemplo, `percha-ar`. Queda `https://percha-ar.netlify.app`. Anotá esa dirección: es **tu dominio**.
-
-### 2.4 · Activar el formulario de sugerencias
-
-11. En Netlify, entrá a **Forms → Enable form detection**. Después andá a **Deploys → Trigger deploy → Deploy project** para que lo detecte.
-12. Para recibir un email con cada sugerencia: **Project configuration → Notifications → Emails → Add notification → Form submission notification** y poné tu email.
-
-Las sugerencias se ven en **Forms → sugerencias** y los drops que avisan las marcas en **Forms → drops**. El plan gratis permite **100 envíos por mes** entre los dos.
-
-> **Cada vez que cambies algo** (marcas, config, lo que sea): en GitHub Desktop escribí un resumen abajo a la izquierda (por ejemplo, "Agrego marca X"), tocá **Commit to main** y después **Push origin**. Netlify publica el cambio en un minuto.
->
-> **Antes de cambiar algo**, tocá **Fetch origin / Pull** en GitHub Desktop: así bajás los precios que trajo el robot ese día y no se pisan.
+Los dos formularios de la página mandan las respuestas al Google Form **"Percha - sugerencias y drops"** de tu cuenta de Google. Para verlas: **https://forms.google.com** → ese formulario → pestaña **Respuestas** (podés vincularlo a una Hoja de cálculo y activar aviso por email desde ahí). La columna **Tipo** dice si es una sugerencia o un drop.
 
 ---
 
-## Paso 3 · Google Analytics: visitas y clics
+## Paso 3 · Google Analytics: visitas y clics (YA ESTÁ CONFIGURADO)
 
-### Crear la cuenta
-
-1. Entrá a **https://analytics.google.com** con tu cuenta de Google y tocá **Empezar a medir**.
-2. **Nombre de la cuenta:** `Percha`. Siguiente.
-3. **Nombre de la propiedad:** `Percha`. **Zona horaria:** Argentina. **Moneda:** Peso argentino. Siguiente.
-4. Completá el rubro y el tamaño como quieras. En objetivos, elegí **Comprender el tráfico web**. Aceptá las condiciones.
-5. **Plataforma:** **Web**. **URL:** tu dominio de Netlify (`percha-ar.netlify.app`). **Nombre:** `Percha web`. Tocá **Crear flujo**.
-6. Copiá el **ID de medición**, que empieza con `G-` (por ejemplo, `G-AB12CD34EF`).
-
-### Conectarla a la página
-
-7. Abrí `sitio/config.js` con el Bloc de notas y pegá el ID entre las comillas:
-   ```js
-   GA_ID: "G-AB12CD34EF",
-   ```
-8. Guardá y subí el cambio con GitHub Desktop (**Commit** y **Push**, como en el paso 2).
-
-### Que se vean la marca, la prenda y el talle (importante, hacelo una sola vez)
-
-9. En Analytics: **Administrar** (el engranaje, abajo a la izquierda) → **Definiciones personalizadas** → **Crear dimensión personalizada**.
-10. Creá estas, todas con **Alcance: Evento**:
-
-| Nombre de la dimensión | Parámetro del evento |
-|---|---|
-| `Marca` | `marca` |
-| `Producto` | `producto` |
-| `Prenda` | `prenda` |
-| `Talle` | `talle` |
-
-> Los datos se registran **desde que creás la dimensión**. Por eso conviene hacerlo el primer día.
+- Cuenta **Percha**, propiedad **Percha web**, ID de medición `G-5RV7TF4H2Q` (ya está en `sitio/config.js`).
+- Ya están creadas las dimensiones personalizadas **Marca, Producto, Prenda y Talle**.
+- Entrás en **https://analytics.google.com**.
 
 ### Dónde ver los números
 
@@ -157,24 +112,15 @@ Dos cosas a tener en cuenta:
 
 ---
 
-## Paso 5 · Prepararla para aparecer en Google
+## Paso 5 · Google (YA ESTÁ HECHO)
 
-### 5.1 · Poner tu dominio
+- **Search Console:** la propiedad `https://marcofsidoti-alt.github.io/percha/` está verificada, el `sitemap.xml` enviado y la indexación de la página principal pedida. Entrás en **https://search.google.com/search-console** para ver con qué búsquedas te encuentran (menú **Rendimiento**).
+- Google tarda **entre unos días y un par de semanas** en mostrarla.
 
-Abrí `sitio/robots.txt` y `sitio/sitemap.xml` con el Bloc de notas. Reemplazá `TU-DOMINIO` por tu dirección, sin `https://`. Por ejemplo: `percha-ar.netlify.app`. Guardá y subí el cambio con GitHub Desktop (**Commit** y **Push**).
-
-### 5.2 · Google Search Console
-
-1. Entrá a **https://search.google.com/search-console** con la **misma cuenta de Google que usaste en Analytics**.
-2. **Agregar propiedad → Prefijo de la URL** y pegá `https://percha-ar.netlify.app/` (la tuya).
-3. En la verificación, elegí **Google Analytics**. Como ya instalaste Analytics en el paso 3, se verifica solo.
-4. En el menú, entrá a **Sitemaps**, escribí `sitemap.xml` y tocá **Enviar**.
-5. Arriba, en **Inspección de URLs**, pegá tu dirección y tocá **Solicitar indexación**.
-
-Google tarda **entre unos días y un par de semanas** en mostrarla. Lo que más ayuda a aparecer:
-- **Compartir el link** en tu Instagram, en TikTok y en grupos. Cada visita y cada link hacia la página suman.
+Lo que más ayuda a aparecer:
+- **Compartir el link** en Instagram, TikTok y grupos. Cada visita y cada link hacia la página suman.
 - **Sumar marcas seguido.** Las páginas que se actualizan posicionan mejor.
-- Más adelante, un dominio propio como `percha.com.ar` (en NIC Argentina sale barato por año). Se conecta en Netlify desde **Domain management**.
+- Más adelante, un dominio propio como `percha.com.ar`: se conecta en GitHub → Settings → Pages → Custom domain. Si lo hacés, hay que cambiar la dirección en `sitio/index.html` (canonical), `sitio/sitemap.xml` y `sitio/robots.txt`, y agregar la nueva propiedad en Search Console.
 
 ---
 
@@ -224,7 +170,7 @@ La sección **Drops** muestra dos cosas:
 **1. Recién llegados (automático).** Cada día el recolector anota cuándo apareció cada prenda por primera vez. Las de los últimos 7 días llevan la etiqueta **NUEVO** y tienen su propio filtro y orden ("Más nuevos"). Arranca vacío: el catálogo del primer día cuenta como base, y los nuevos se empiezan a ver desde la segunda actualización.
 
 **2. Drops anunciados (lo cargás vos).** Las marcas anuncian sus drops en Instagram, y eso no se puede leer de forma automática. Hay dos formas de cargarlos:
-- Las marcas te avisan con el formulario **"Avisanos tu próximo drop"** de la página. Llega a Netlify, en **Forms → drops**, y por email si activaste la notificación del paso 2.4.
+- Las marcas te avisan con el formulario **"Avisanos tu próximo drop"** de la página. Llega al Google Form **"Percha - sugerencias y drops"** (pestaña Respuestas, Tipo = drops).
 - Ves un anuncio en Instagram y lo cargás vos.
 
 Para publicarlo, abrí `sitio/drops.json` y agregá un bloque dentro de `"drops": [ ]`:
