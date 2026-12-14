@@ -1,0 +1,9 @@
+# Netlify publica solo la carpeta "sitio" (no hay que compilar nada)
+[build]
+  publish = "sitio"
+  command = ""
+
+[[headers]]
+  for = "/productos.json"
+  [headers.values]
+    Cache-Control = "public, max-age=0, must-revalidate"

@@ -1,0 +1,5 @@
+{
+  "_ayuda": "Drops anunciados. Para sumar uno, copiá el ejemplo dentro de 'drops' (con una coma entre cada uno). marca = slug de marcas.json. fecha = AAAA-MM-DDTHH:MM con hora de Argentina. link = donde se compra o el post de Instagram que lo anuncia. imagen es opcional (link a una foto). Los drops pasados se ocultan solos a los 3 días.",
+  "_ejemplo": { "marca": "bomba-project", "nombre": "Drop de verano", "fecha": "2027-01-10T19:00", "link": "https://www.instagram.com/bomba.project/", "imagen": "", "descripcion": "Nueva colección de jorts y musculosas." },
+  "drops": []
+}

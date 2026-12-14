@@ -1,0 +1,31 @@
+# Corre el recolector todos los días y sube productos.json actualizado.
+# Netlify detecta el cambio y publica la página sola.
+name: Actualizar productos
+
+on:
+  schedule:
+    - cron: "0 9 * * *"     # todos los días a las 6:00 de Argentina (9:00 UTC)
+  workflow_dispatch:         # botón "Run workflow" para correrlo a mano
+
+permissions:
+  contents: write
+
+jobs:
+  actualizar:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Recolectar productos
+        run: node scraper/scrape.js
+      - name: Guardar cambios
+        run: |
+          git config user.name "percha-bot"
+          git config user.email "percha-bot@users.noreply.github.com"
+          git add sitio/productos.json
+          git diff --cached --quiet && echo "Sin cambios" && exit 0
+          git commit -m "Actualizar productos $(date -u +%Y-%m-%d)"
+          git push

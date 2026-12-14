@@ -1,0 +1,168 @@
+{
+  "_ayuda": "Para sumar una marca, copiá un bloque de la lista 'marcas', pegalo al final (con una coma antes) y cambiá los datos. 'slug' sin espacios ni tildes y único. publico: mujer | hombre | unisex. estilo: streetwear | premium | mujer | ocasion | accesorios. prendas: camperas, buzos, remeras, camisas, pantalones, shorts, tops, vestidos, accesorios. Si no tenés el link, dejá \"tienda\": \"\" y la ficha no muestra el botón.",
+  "estilos": {
+    "streetwear": { "nombre": "Streetwear de drops", "color": "#141414", "tinta": "#F1EEE7", "acento": "#F1EEE7" },
+    "premium": { "nombre": "Casual premium", "color": "#8C7E69", "tinta": "#F1EEE7", "acento": "#BFAE92" },
+    "mujer": { "nombre": "Mujer 2000s", "color": "#B3263A", "tinta": "#F8E9E6", "acento": "#E5506A" },
+    "ocasion": { "nombre": "Otra ocasión", "color": "#263346", "tinta": "#E7ECF3", "acento": "#8FA6C8" },
+    "accesorios": { "nombre": "Accesorios", "color": "#B48A45", "tinta": "#1A1408", "acento": "#D6AC62" }
+  },
+  "prendas": {
+    "camperas": "Camperas y abrigos",
+    "buzos": "Buzos y hoodies",
+    "remeras": "Remeras",
+    "camisas": "Camisas y polos",
+    "pantalones": "Denim y pantalones",
+    "shorts": "Jorts y shorts",
+    "tops": "Tops y bodys",
+    "vestidos": "Vestidos y polleras",
+    "accesorios": "Accesorios"
+  },
+  "marcas": [
+    {
+      "slug": "bomba-project",
+      "nombre": "Bomba Project",
+      "tienda": "https://www.bombaproject.com.ar/",
+      "instagram": "bomba.project",
+      "descripcion": "De las marcas más en tendencia del país. Sweaters, jorts, boardshorts, pantalones capri, tops y cinturones, con prendas genderless.",
+      "publico": "unisex",
+      "estilo": "streetwear",
+      "prendas": ["buzos", "remeras", "pantalones", "shorts", "tops", "accesorios"],
+      "destacada": true
+    },
+    {
+      "slug": "rotten-future",
+      "nombre": "Rotten Future",
+      "tienda": "https://rotten-future.com/",
+      "plataforma": "rotten",
+      "instagram": "rottenfuture.ba",
+      "descripcion": "Streetwear de Buenos Aires con siluetas amplias, lavados gastados y drops limitados. Hoodies, remeras, abrigos y accesorios.",
+      "publico": "unisex",
+      "estilo": "streetwear",
+      "prendas": ["buzos", "remeras", "camperas", "pantalones", "camisas", "accesorios"],
+      "destacada": true
+    },
+    {
+      "slug": "anhelo-studios",
+      "nombre": "Anhelo Studios",
+      "tienda": "https://anhelostudios.com.ar/",
+      "instagram": "anhelostudios",
+      "descripcion": "Zip hoodies con lavados manchados, jerseys, jorts y jeans. Colecciones con lookbook, línea de básicos y cinturones propios.",
+      "publico": "unisex",
+      "estilo": "streetwear",
+      "prendas": ["buzos", "remeras", "camperas", "camisas", "pantalones", "shorts", "accesorios"],
+      "destacada": true
+    },
+    {
+      "slug": "deserve-urban",
+      "nombre": "Deserve Urban",
+      "tienda": "https://deserveurban.com/",
+      "instagram": "deserve_urban",
+      "descripcion": "Ropa urbana con diseños propios: hoodies y zips, jackets, polars, polos, jeans y bermudas, en colecciones con nombre propio.",
+      "publico": "unisex",
+      "estilo": "streetwear",
+      "prendas": ["buzos", "camperas", "remeras", "camisas", "pantalones", "shorts", "accesorios"],
+      "destacada": false
+    },
+    {
+      "slug": "bullbenny",
+      "nombre": "Bullbenny",
+      "tienda": "https://www.bullbenny.com.ar/",
+      "instagram": "bullbenny",
+      "descripcion": "Colecciones numeradas para él y para ella: hoodies, abrigos, jeans, camisas, tops, vestidos y faldas.",
+      "publico": "unisex",
+      "estilo": "streetwear",
+      "prendas": ["buzos", "camperas", "remeras", "camisas", "pantalones", "shorts", "tops", "vestidos", "accesorios"],
+      "destacada": false
+    },
+    {
+      "slug": "vangu",
+      "nombre": "Vangu",
+      "tienda": "https://vanguonline.com/",
+      "plataforma": "vangu",
+      "instagram": "",
+      "descripcion": "Streetwear diseñado en Argentina: remeras oversize, hoodies, cargos, camisas de lino, chombas y drops limitados.",
+      "publico": "unisex",
+      "estilo": "streetwear",
+      "prendas": ["remeras", "buzos", "camisas", "pantalones", "shorts", "accesorios"],
+      "destacada": false
+    },
+    {
+      "slug": "samples",
+      "nombre": "Samples",
+      "tienda": "https://samples.com.ar/",
+      "instagram": "samplestudios__",
+      "descripcion": "Diseño, minimalismo y cultura urbana desde 2021. Camperas, tejidos, camisas y pantalones en colecciones por capítulos, como The Trip y The Rebel Era.",
+      "publico": "hombre",
+      "estilo": "premium",
+      "prendas": ["camperas", "buzos", "remeras", "camisas", "pantalones", "shorts", "accesorios"],
+      "destacada": true
+    },
+    {
+      "slug": "bruder",
+      "nombre": "Brüder",
+      "tienda": "https://www.bruderstreetwear.com.ar/",
+      "instagram": "bruder.argg",
+      "descripcion": "Corte primero: remeras y buzos boxy fit, camperas, jeans y jorts. Colecciones por temporada.",
+      "publico": "unisex",
+      "estilo": "premium",
+      "prendas": ["remeras", "buzos", "camperas", "camisas", "pantalones", "shorts"],
+      "destacada": false
+    },
+    {
+      "slug": "cherry-clothing",
+      "nombre": "Cherry Clothing",
+      "tienda": "https://www.shopcherry.com.ar/",
+      "instagram": "cherry.clothing",
+      "descripcion": "Ropa linda para salir: vestidos, tops, bodys, denim y blazers. Tiene una edición especial para fiesta, The Party Edition.",
+      "publico": "mujer",
+      "estilo": "mujer",
+      "prendas": ["vestidos", "tops", "pantalones", "shorts", "camperas", "buzos", "accesorios"],
+      "destacada": true
+    },
+    {
+      "slug": "napoli",
+      "nombre": "Napoli",
+      "tienda": "https://www.tiendanapoli.com/",
+      "instagram": "tienda.napoli",
+      "descripcion": "Ropa de mujer juvenil: jeans y shorts tiro bajo, vestidos, polleras y tops. Nuevos ingresos todas las semanas, además de cinturones, collares y brazaletes.",
+      "publico": "mujer",
+      "estilo": "mujer",
+      "prendas": ["pantalones", "shorts", "vestidos", "tops", "remeras", "camisas", "camperas", "buzos", "accesorios"],
+      "destacada": true
+    },
+    {
+      "slug": "kaiba",
+      "nombre": "Kaiba",
+      "tienda": "https://kaiba.com.ar/",
+      "instagram": "kaiba.ba",
+      "descripcion": "Marca de denim: capris, balloon y shorts, más musculosas, sets y collares.",
+      "publico": "mujer",
+      "estilo": "mujer",
+      "prendas": ["pantalones", "shorts", "tops", "remeras", "accesorios"],
+      "destacada": false
+    },
+    {
+      "slug": "el-don",
+      "nombre": "El Don",
+      "tienda": "https://www.eldon.com.ar/",
+      "instagram": "eldon.oficial",
+      "descripcion": "Ropa masculina para cuando no va lo urbano: sastrería, camisas, chombas y sweaters, además de básicos y camperas.",
+      "publico": "hombre",
+      "estilo": "ocasion",
+      "prendas": ["camisas", "remeras", "buzos", "camperas", "pantalones", "shorts", "accesorios"],
+      "destacada": false
+    },
+    {
+      "slug": "craque",
+      "nombre": "Craqué",
+      "tienda": "https://craquetienda.com/",
+      "instagram": "craquetienda",
+      "descripcion": "Joyería corporal de diseño independiente, hecha en Argentina: body chains, collares de acero, arneses y cadenas de hombro. Estética grunge.",
+      "publico": "unisex",
+      "estilo": "accesorios",
+      "prendas": ["accesorios"],
+      "destacada": false
+    }
+  ]
+}

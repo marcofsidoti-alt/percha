@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es-AR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Percha · Buscador de ropa argentina: compará prendas, talles y precios de todas las marcas</title>
+<meta name="description" content="Buscá camperas, buzos, jeans, vestidos y accesorios de las mejores marcas argentinas en un solo lugar. Filtrá por talle con stock, marca y precio, y comprá directo en la tienda oficial.">
+<meta name="theme-color" content="#FFFFFF">
+<link rel="icon" href="favicon.svg" type="image/svg+xml">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="es_AR">
+<meta property="og:title" content="Percha · Toda la ropa argentina en un solo buscador">
+<meta property="og:description" content="Camperas talle L de todas las marcas, jeans por precio, ofertas reales. Sin entrar tienda por tienda.">
+<meta name="twitter:card" content="summary">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="preconnect" href="https://acdn-us.mitiendanube.com">
+<link href="https://fonts.googleapis.com/css2?family=Outfit:wght@400..900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="styles.css">
+<script src="config.js"></script>
+<script src="app.js" defer></script>
+</head>
+<body>
+<a class="saltar" href="#resultados">Ir a las prendas</a>
+
+<header class="top">
+  <div class="wrap top__in">
+    <a class="logo" href="./" aria-label="Percha, inicio">
+      <svg viewBox="0 0 64 40" aria-hidden="true"><path d="M32 4a5 5 0 0 1 2.9 9.1L32 15v4l26 13a2.6 2.6 0 0 1-1.2 4.9H7.2A2.6 2.6 0 0 1 6 32l26-13" fill="none" stroke="currentColor" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      <span>PERCHA</span>
+    </a>
+    <label class="buscar">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7" fill="none" stroke="currentColor" stroke-width="2"/><path d="m20 20-4-4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+      <span class="sr">Buscar prendas</span>
+      <input id="q" type="search" placeholder="Buscá: campera negra, jort, vestido…" autocomplete="off" enterkeyhint="search">
+    </label>
+    <nav class="nav" aria-label="Principal">
+      <a href="#categorias">Prendas</a>
+      <a href="#resultados" data-ir="ofertas">Ofertas</a>
+      <a href="#drops" data-movil>Drops</a>
+      <a href="#marcas">Marcas</a>
+      <a href="#sugerir" class="nav__cta">Sugerir marca</a>
+    </nav>
+  </div>
+</header>
+
+<main>
+  <section class="home hero" aria-label="Inicio">
+    <div class="wrap bento" id="bento">
+      <div class="tile tile--main">
+        <div class="tile__txt">
+          <p class="tile__logo">PERCHA</p>
+          <h1 class="tile__h1">El buscador de ropa argentina</h1>
+          <p class="tile__p" id="intro-p">Buscá la prenda y tu talle en todas las marcas a la vez. Comprás directo en la tienda oficial.</p>
+        </div>
+      </div>
+    </div>
+    <div class="cinta" aria-hidden="true"><div class="cinta__in" id="cinta"></div></div>
+  </section>
+
+  <section id="categorias" class="home banda" aria-labelledby="t-cats">
+    <div class="wrap banda__in">
+      <h2 id="t-cats" class="banda__t">Categorías <br>populares</h2>
+      <div class="cats" id="cats" role="group" aria-label="Prendas"></div>
+    </div>
+  </section>
+
+  <section class="home fila" aria-labelledby="t-ofertas">
+    <div class="wrap">
+      <div class="fila__head">
+        <h2 id="t-ofertas" class="fila__t">Ofertas</h2>
+        <a href="#resultados" class="fila__link" data-ir="ofertas">Ver todas las prendas en oferta</a>
+      </div>
+      <div class="grid grid--fila" id="fila-ofertas"></div>
+    </div>
+  </section>
+
+  <section class="home dest" aria-labelledby="t-dest">
+    <div class="wrap">
+      <div class="fila__head">
+        <h2 id="t-dest" class="fila__t">Marcas destacadas</h2>
+        <a href="#marcas" class="fila__link">Ver todas las marcas</a>
+      </div>
+      <div class="dest__grid" id="destacadas"></div>
+    </div>
+  </section>
+
+  <section id="drops" class="home drops" aria-labelledby="t-drops">
+    <div class="wrap">
+      <div class="drops__head">
+        <div>
+          <h2 id="t-drops" class="drops__t">Drops</h2>
+          <p class="drops__p" id="drops-p">Lo que sale pronto y lo que acaba de entrar en las tiendas.</p>
+        </div>
+        <button type="button" class="btn btn--claro" id="ver-nuevos" hidden>Ver recién llegados</button>
+      </div>
+      <div class="drops__grid" id="drops-grid"></div>
+      <details class="avisar">
+        <summary>¿Tenés una marca? <b>Avisanos tu próximo drop</b></summary>
+        <form name="drops" method="POST" data-netlify="true" netlify-honeypot="no-completar" class="form form--drop" id="form-drop">
+          <input type="hidden" name="form-name" value="drops">
+          <p class="oculto"><label>No completar <input name="no-completar" tabindex="-1" autocomplete="off"></label></p>
+          <label>Marca *<input name="marca" required maxlength="80" autocomplete="off"></label>
+          <label>Nombre del drop<input name="drop" maxlength="80" autocomplete="off"></label>
+          <label>Fecha y hora *<input name="fecha" type="datetime-local" required></label>
+          <label>Link (tienda o post de Instagram) *<input name="link" required maxlength="200" placeholder="https://…"></label>
+          <label>Email de contacto<input name="email" type="email" maxlength="120" autocomplete="email"></label>
+          <button type="submit" class="btn">Avisar drop</button>
+          <p class="form__msg" role="status"></p>
+        </form>
+      </details>
+    </div>
+  </section>
+
+  <section id="resultados" class="catalogo" aria-label="Prendas">
+    <div class="wrap catalogo__in">
+      <aside class="filtros" id="filtros" aria-label="Filtros">
+        <div class="filtros__head">
+          <h2>Filtros</h2>
+          <button type="button" class="x" id="cerrar-filtros" aria-label="Cerrar filtros">✕</button>
+        </div>
+        <div class="filtros__body" id="filtros-body"></div>
+        <div class="filtros__foot">
+          <button type="button" class="link" id="limpiar">Borrar filtros</button>
+          <button type="button" class="btn" id="ver-resultados">Ver prendas</button>
+        </div>
+      </aside>
+
+      <div class="res">
+        <div class="res__bar">
+          <div>
+            <h2 class="res__t" id="res-t">Todas las prendas</h2>
+            <p class="res__n" id="contador" aria-live="polite">Cargando prendas…</p>
+            <p class="res__act" id="actualizado"></p>
+          </div>
+          <div class="res__ctrl">
+            <button type="button" class="btn btn--line" id="abrir-filtros" aria-controls="filtros">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 6h16M7 12h10M10 18h4" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+              Filtros <span class="badge" id="n-filtros" hidden></span>
+            </button>
+            <label class="orden"><span class="sr">Ordenar</span>
+              <select id="orden">
+                <option value="mix">Destacadas</option>
+                <option value="precio-asc">Precio más bajo</option>
+                <option value="precio-desc">Precio más alto</option>
+                <option value="descuento">Mayor descuento</option>
+                <option value="nuevos">Más nuevos</option>
+              </select>
+            </label>
+          </div>
+        </div>
+        <div class="activos" id="activos"></div>
+        <div class="grid" id="grid"></div>
+        <div class="vacio" id="vacio" hidden>
+          <p>No encontramos prendas con esos filtros.</p>
+          <button type="button" class="link" id="vacio-limpiar">Borrar filtros</button>
+        </div>
+        <div class="mas"><button type="button" class="btn btn--line" id="ver-mas" hidden>Ver más prendas</button></div>
+        <noscript><p class="vacio">Activá JavaScript para ver las prendas.</p></noscript>
+      </div>
+    </div>
+  </section>
+
+  <section id="marcas" class="marcas" aria-labelledby="t-marcas">
+    <div class="wrap">
+      <div class="sec__head">
+        <h2 id="t-marcas" class="sec__t">Marcas</h2>
+        <p class="sec__n" id="marcas-n"></p>
+      </div>
+      <div class="mgrid" id="mgrid"></div>
+    </div>
+  </section>
+
+  <section id="sugerir" class="sugerir" aria-labelledby="t-sugerir">
+    <div class="wrap sugerir__in">
+      <div>
+        <h2 id="t-sugerir" class="sec__t">¿Falta una marca?</h2>
+        <p class="sugerir__p">Si conocés un emprendimiento argentino que tiene que estar acá, pasalo. Revisamos cada sugerencia antes de sumarla: que sea argentina, que tenga tienda online y que vaya con el estilo de Percha.</p>
+      </div>
+      <form name="sugerencias" method="POST" data-netlify="true" netlify-honeypot="no-completar" class="form form--sug" id="form">
+        <input type="hidden" name="form-name" value="sugerencias">
+        <p class="oculto"><label>No completar <input name="no-completar" tabindex="-1" autocomplete="off"></label></p>
+        <label>Nombre de la marca *
+          <input name="marca" required maxlength="80" autocomplete="off">
+        </label>
+        <label>Link de la tienda o Instagram *
+          <input name="link" required maxlength="200" placeholder="https://… o @usuario" autocomplete="off">
+        </label>
+        <label>Estilo
+          <select name="estilo">
+            <option value="">No sé</option>
+            <option>Streetwear de drops</option>
+            <option>Casual premium</option>
+            <option>Mujer 2000s</option>
+            <option>Otra ocasión</option>
+            <option>Accesorios</option>
+          </select>
+        </label>
+        <label>¿Por qué tiene que estar?
+          <textarea name="comentario" rows="3" maxlength="500"></textarea>
+        </label>
+        <label>Tu email (opcional, para avisarte cuando la sumemos)
+          <input name="email" type="email" maxlength="120" autocomplete="email">
+        </label>
+        <button type="submit" class="btn">Enviar sugerencia</button>
+        <p class="form__msg" role="status"></p>
+      </form>
+    </div>
+  </section>
+</main>
+
+<footer class="pie">
+  <div class="wrap pie__in">
+    <p class="logo logo--pie"><span>PERCHA</span></p>
+    <p>Buscador independiente de ropa de marcas argentinas. No vendemos ni cobramos comisión: cada prenda te lleva a la tienda oficial, donde están el precio y el stock definitivos. Precios y stock se actualizan una vez por día y pueden cambiar. Fotos, nombres y marcas pertenecen a sus dueños.</p>
+    <p><a href="#sugerir">Sugerir una marca</a> · <a href="#marcas">Ver todas las marcas</a></p>
+  </div>
+</footer>
+<div class="velo" id="velo" hidden></div>
+</body>
+</html>
