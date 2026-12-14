@@ -1,17 +1,27 @@
-# Corre el recolector todos los días y sube productos.json actualizado.
-# Netlify detecta el cambio y publica la página sola.
-name: Actualizar productos
+# Publica la página en GitHub Pages.
+# - Cada vez que se sube un cambio: publica.
+# - Todos los días a las 6:00 de Argentina: actualiza precios y stock, y publica.
+name: Actualizar y publicar
 
 on:
+  push:
+    branches: [main]
   schedule:
-    - cron: "0 9 * * *"     # todos los días a las 6:00 de Argentina (9:00 UTC)
+    - cron: "0 9 * * *"     # 9:00 UTC = 6:00 Argentina
   workflow_dispatch:         # botón "Run workflow" para correrlo a mano
 
 permissions:
   contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: false
 
 jobs:
   actualizar:
+    if: github.event_name != 'push'
     runs-on: ubuntu-latest
     timeout-minutes: 45
     steps:
@@ -29,3 +39,21 @@ jobs:
           git diff --cached --quiet && echo "Sin cambios" && exit 0
           git commit -m "Actualizar productos $(date -u +%Y-%m-%d)"
           git push
+
+  publicar:
+    needs: actualizar
+    if: ${{ !cancelled() && needs.actualizar.result != 'failure' }}
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.deploy.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/configure-pages@v5
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: sitio
+      - id: deploy
+        uses: actions/deploy-pages@v4

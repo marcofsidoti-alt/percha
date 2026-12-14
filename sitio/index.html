@@ -6,6 +6,7 @@
 <title>Percha · Buscador de ropa argentina: compará prendas, talles y precios de todas las marcas</title>
 <meta name="description" content="Buscá camperas, buzos, jeans, vestidos y accesorios de las mejores marcas argentinas en un solo lugar. Filtrá por talle con stock, marca y precio, y comprá directo en la tienda oficial.">
 <meta name="theme-color" content="#FFFFFF">
+<link rel="canonical" href="https://marcofsidoti-alt.github.io/percha/">
 <link rel="icon" href="favicon.svg" type="image/svg+xml">
 <meta property="og:type" content="website">
 <meta property="og:locale" content="es_AR">
@@ -97,8 +98,7 @@
       <div class="drops__grid" id="drops-grid"></div>
       <details class="avisar">
         <summary>¿Tenés una marca? <b>Avisanos tu próximo drop</b></summary>
-        <form name="drops" method="POST" data-netlify="true" netlify-honeypot="no-completar" class="form form--drop" id="form-drop">
-          <input type="hidden" name="form-name" value="drops">
+        <form name="drops" method="POST" class="form form--drop" id="form-drop">
           <p class="oculto"><label>No completar <input name="no-completar" tabindex="-1" autocomplete="off"></label></p>
           <label>Marca *<input name="marca" required maxlength="80" autocomplete="off"></label>
           <label>Nombre del drop<input name="drop" maxlength="80" autocomplete="off"></label>
@@ -177,8 +177,7 @@
         <h2 id="t-sugerir" class="sec__t">¿Falta una marca?</h2>
         <p class="sugerir__p">Si conocés un emprendimiento argentino que tiene que estar acá, pasalo. Revisamos cada sugerencia antes de sumarla: que sea argentina, que tenga tienda online y que vaya con el estilo de Percha.</p>
       </div>
-      <form name="sugerencias" method="POST" data-netlify="true" netlify-honeypot="no-completar" class="form form--sug" id="form">
-        <input type="hidden" name="form-name" value="sugerencias">
+      <form name="sugerencias" method="POST" class="form form--sug" id="form">
         <p class="oculto"><label>No completar <input name="no-completar" tabindex="-1" autocomplete="off"></label></p>
         <label>Nombre de la marca *
           <input name="marca" required maxlength="80" autocomplete="off">

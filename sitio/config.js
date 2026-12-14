@@ -7,7 +7,7 @@
    ============================================================ */
 window.PERCHA_CONFIG = {
   // Google Analytics 4: el "ID de medición", empieza con G- (ej: "G-AB12CD34EF")
-  GA_ID: "",
+  GA_ID: "G-5RV7TF4H2Q",
 
   // Supabase: Project Settings > API (o "Connect")
   SUPABASE_URL: "",       // ej: "https://abcdefgh.supabase.co"

@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
 
-# Cuando tengas la dirección de la página, cambiá TU-DOMINIO por la real (ver GUIA-PASO-A-PASO.md, paso 5)
-Sitemap: https://TU-DOMINIO/sitemap.xml
+Sitemap: https://marcofsidoti-alt.github.io/percha/sitemap.xml

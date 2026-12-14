@@ -574,23 +574,25 @@
   }
   const verNuevos = () => { limpiarSinRender(); $("#q").value = ""; estado.nuevos = true; estado.orden = "nuevos"; render(); $("#resultados").scrollIntoView(); };
 
-  /* ---------- Formulario de sugerencias (Netlify Forms) ---------- */
+  /* ---------- Formularios (respuestas a un Google Form, ver config.js) ---------- */
   function formulario(f, ok, nombreEvento) {
     const msg = $(".form__msg", f);
+    const gf = (CFG.FORMS || {})[f.getAttribute("name")];
     f.addEventListener("submit", async (e) => {
       e.preventDefault();
       if (!f.reportValidity()) return;
       const btn = $("button[type=submit]", f);
+      if (f["no-completar"] && f["no-completar"].value) { f.reset(); msg.className = "form__msg ok"; msg.textContent = ok; return; }
+      if (!gf || !gf.url) { msg.className = "form__msg err"; msg.textContent = "El formulario todavía no está conectado."; return; }
       btn.disabled = true; msg.className = "form__msg"; msg.textContent = "Enviando…";
       try {
-        const r = await fetch("/", { method: "POST", headers: { "Content-Type": "application/x-www-form-urlencoded" }, body: new URLSearchParams(new FormData(f)).toString() });
-        if (!r.ok) throw new Error(r.status);
+        const datos = new URLSearchParams();
+        for (const [campo, entry] of Object.entries(gf.campos)) if (f[campo] && f[campo].value) datos.append(entry, f[campo].value.trim());
+        await fetch(gf.url, { method: "POST", mode: "no-cors", body: datos });
         evento(nombreEvento, { marca: f.marca.value.trim() });
         f.reset(); msg.className = "form__msg ok"; msg.textContent = ok;
       } catch {
-        const local = location.protocol === "file:" || /^(localhost|127\.)/.test(location.hostname);
-        msg.className = "form__msg err";
-        msg.textContent = local ? "El formulario funciona cuando la página está publicada en Netlify." : "No se pudo enviar. Probá de nuevo en un rato.";
+        msg.className = "form__msg err"; msg.textContent = "No se pudo enviar. Probá de nuevo en un rato.";
       } finally { btn.disabled = false; }
     });
   }
