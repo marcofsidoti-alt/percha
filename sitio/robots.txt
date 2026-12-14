@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://marcofsidoti-alt.github.io/percha/sitemap.xml
+Sitemap: https://percha-arg.github.io/sitemap.xml

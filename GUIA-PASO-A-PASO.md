@@ -30,9 +30,9 @@ Para traer precios y stock nuevos a mano, hacé doble clic en **`actualizar-ahor
 
 ## Paso 2 · Publicación (YA ESTÁ HECHO)
 
-La página está online en **https://marcofsidoti-alt.github.io/percha/**
+La página está online en **https://percha-arg.github.io/**
 
-- **GitHub** guarda la página (repositorio `marcofsidoti-alt/percha`, público) y la publica con **GitHub Pages**. Es gratis y sin límite de visitas práctico.
+- **GitHub** guarda la página (repositorio `percha-arg/percha-arg.github.io`, público) y la publica con **GitHub Pages**. Es gratis y sin límite de visitas práctico.
 - Todos los días a las **6 de la mañana** GitHub corre el recolector, actualiza precios y stock y vuelve a publicar solo.
 - Para correrlo a mano: en github.com, pestaña **Actions → Actualizar y publicar → Run workflow**. Tarda unos 10 minutos.
 - Si alguna vez sale una cruz roja, entrá y fijate qué tienda falló. Si una tienda falla, la página conserva sus prendas del día anterior.
@@ -114,7 +114,7 @@ Dos cosas a tener en cuenta:
 
 ## Paso 5 · Google (YA ESTÁ HECHO)
 
-- **Search Console:** la propiedad `https://marcofsidoti-alt.github.io/percha/` está verificada, el `sitemap.xml` enviado y la indexación de la página principal pedida. Entrás en **https://search.google.com/search-console** para ver con qué búsquedas te encuentran (menú **Rendimiento**).
+- **Search Console:** la propiedad `https://percha-arg.github.io/` está verificada, el `sitemap.xml` enviado y la indexación de la página principal pedida. Entrás en **https://search.google.com/search-console** para ver con qué búsquedas te encuentran (menú **Rendimiento**).
 - Google tarda **entre unos días y un par de semanas** en mostrarla.
 
 Lo que más ayuda a aparecer:
