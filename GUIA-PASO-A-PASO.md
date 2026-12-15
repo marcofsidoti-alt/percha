@@ -153,7 +153,7 @@ Lo que más ayuda a aparecer:
 | `destacada` | No se usa en el buscador; dejalo en `false`. |
 | `tienda` | La dirección principal de la tienda. De ahí el recolector saca las prendas. |
 
-**¿La tienda es Tiendanube?** Casi todas las marcas argentinas lo son (abajo de todo de su página dice "Tiendanube" o "Nuvemshop"). Si es Tiendanube, el recolector la lee sola. Si usa otro sistema, como Rotten Future o Vangu, hace falta escribirle un lector propio: pedíselo a Claude.
+**¿La tienda es Tiendanube?** Casi todas las marcas argentinas lo son (abajo de todo de su página dice "Tiendanube" o "Nuvemshop"). Si es Tiendanube, el recolector la lee sola. Si usa otro sistema, como Rotten Future (sistema propio) o Boston Hype (WooCommerce, ya tiene lector: `"plataforma": "woo"`), hace falta escribirle un lector propio: pedíselo a Claude.
 
 El **orden de las marcas** en el archivo es el orden en que se mezclan en "Destacadas". Por eso Bomba Project va primera.
 

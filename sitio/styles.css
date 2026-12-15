@@ -150,7 +150,7 @@ button,input,select,textarea{font:inherit;color:inherit}
 body.buscando .home{display:none}
 body.buscando .catalogo{padding-top:24px}
 .catalogo__in{display:grid;grid-template-columns:250px minmax(0,1fr);gap:32px;align-items:start}
-.filtros{position:sticky;top:calc(var(--top) + 12px);max-height:calc(100vh - var(--top) - 24px);overflow:auto;scrollbar-width:thin;padding-right:8px}
+.filtros{position:sticky;top:calc(var(--top) + 12px);max-height:calc(100vh - var(--top) - 24px);overflow:auto;scrollbar-width:thin;padding:0 8px 0 4px;margin-left:-4px}
 .filtros__head{display:flex;align-items:center;justify-content:space-between;padding-bottom:6px}
 .filtros__head h2{margin:0;font-weight:800;font-size:24px}
 .filtros__head .x,#ver-resultados{display:none}

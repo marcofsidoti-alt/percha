@@ -23,10 +23,10 @@ const decodeHTML = (s) => String(s || "")
 const norm = (s) => String(s || "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
 const limpio = (s) => decodeHTML(s).replace(/<[^>]*>/g, " ").replace(/\s+/g, " ").trim();
 
-async function traer(url, intentos = 3) {
+async function traer(url, intentos = 3, ua = UA) {
   for (let i = 1; i <= intentos; i++) {
     try {
-      const r = await fetch(url, { headers: { "User-Agent": UA, "Accept-Language": "es-AR,es;q=0.9" }, redirect: "follow", signal: AbortSignal.timeout(25000) });
+      const r = await fetch(url, { headers: { "User-Agent": ua, "Accept-Language": "es-AR,es;q=0.9" }, redirect: "follow", signal: AbortSignal.timeout(25000) });
       if (r.status === 404) return null;
       if (!r.ok) throw new Error("HTTP " + r.status);
       return await r.text();
@@ -48,7 +48,7 @@ const REGLAS = [
   ["tops", /\b(top|body|bodys|bodie|corset|corse|crop|blusa|strapless|halter|bustier|bralette)s?\b/],
   ["camisas", /\b(camisa|shirt|polo|chomba|guayabera)s?\b/],
   ["remeras", /\b(remera|tee|t-?shirt|camiseta|jersey|longsleeve|long sleeve|musculosa|tank|baby ?tee|manga larga|manga corta|waffle)s?\b/],
-  ["pantalones", /\b(pantal[oó]n|pantalones|jean|jeans|denim|cargo|jogging|jogger|baggy|capri|balloon|trouser|pants|calza|wide ?leg|chupin|oxford|palazzo|carpenter|pant|barrel)s?\b/],
+  ["pantalones", /\b(pantal[oó]n|pantalones|jean|jeans|denim|cargo|jogging|jogger|baggy|capri|balloon|trouser|pants|calza|wide ?leg|chupin|oxford|palazzo|carpenter|pant|barrel|sweatpant|trackpant)s?\b/],
   ["vestidos", /\bmini\b/],
   ["excluir", /\b(zapatilla|sneaker|zapato|bota|sandalia|ojota|calzado|loafer|mocasin|boxer|slip|bombacha|corpi[nñ]o|malla|bikini|traje de ba[nñ]o)s?\b/]
 ];
@@ -255,8 +255,41 @@ async function scrapVangu(marca) {
   }).filter((p) => p && p.s);
 }
 
+/* ---------- WooCommerce (API pública de la tienda: /wp-json/wc/store/v1) ---------- */
+async function wooTodo(base, extra) {
+  const out = [];
+  for (let p = 1; p <= 30; p++) {
+    // algunas tiendas WordPress cortan (HTTP 520) los pedidos cuyo User-Agent empieza con "Mozilla": se usa uno igual de identificable sin ese prefijo
+    const txt = await traer(`${base}/wp-json/wc/store/v1/products?per_page=100&page=${p}${extra}`, 3, "PerchaBot/1.0 (+https://percha-arg.github.io/)");
+    const lista = txt ? JSON.parse(txt) : [];
+    out.push(...lista);
+    if (lista.length < 100) break;
+    await dormir(PAUSA_MS);
+  }
+  return out;
+}
+const wooPrecio = (pr, campo) => { const v = +(pr && pr[campo]); return v ? v / 10 ** (pr.currency_minor_unit || 0) : null; };
+async function scrapWoo(marca) {
+  const base = new URL(marca.tienda).origin;
+  const prods = await wooTodo(base, "");
+  const variantes = await wooTodo(base, "&type=variation");
+  const porPadre = new Map();
+  for (const v of variantes) {
+    // "Talle: S", "Tamaño: L", "Talle Zip Up: M" → se queda con lo que va después de los dos puntos
+    const talle = String(v.variation || "").split(",")[0].split(":").pop().trim().replace(/^(XXS|XS|S|M|L|XL|XXL|XXXL)-\d+$/i, "$1");
+    if (!porPadre.has(v.parent)) porPadre.set(v.parent, []);
+    porPadre.get(v.parent).push({ option0: talle, available: v.is_in_stock, price_number: wooPrecio(v.prices, "price"), compare_at_price_number: wooPrecio(v.prices, "regular_price") });
+  }
+  return prods.map((p) => {
+    const precio = wooPrecio(p.prices, "price"), antes = wooPrecio(p.prices, "regular_price");
+    const vars = porPadre.get(p.id) || [{ option0: "Único", available: p.is_in_stock, price_number: precio, compare_at_price_number: antes }];
+    const img = (p.images || [])[0];
+    return armar(marca, { id: String(p.id), vars, href: p.permalink, nombre: limpio(p.name), img: img ? (((img.srcset || "").match(/(\S+) 591w/) || [])[1] || img.thumbnail || img.src) : "", precioTile: precio, migas: (p.categories || []).map((c) => limpio(c.name)) }, base);
+  }).filter((p) => p && p.s);
+}
+
 /* ---------- Ejecución ---------- */
-const RECOLECTORES = { tiendanube: scrapTiendanube, rotten: scrapRotten, vangu: scrapVangu };
+const RECOLECTORES = { tiendanube: scrapTiendanube, rotten: scrapRotten, vangu: scrapVangu, woo: scrapWoo };
 
 async function main() {
   const datos = JSON.parse(fs.readFileSync(path.join(SITIO, "marcas.json"), "utf8"));
