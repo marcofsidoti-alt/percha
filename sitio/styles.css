@@ -197,6 +197,9 @@ body.buscando .catalogo{padding-top:24px}
 
 /* ---------- tarjeta de prenda ---------- */
 .grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:30px 18px}
+.grid__sep{grid-column:1/-1;display:flex;align-items:baseline;gap:12px;flex-wrap:wrap;border-top:1px solid var(--line);padding-top:22px;margin-top:6px}
+.grid__sep b{font-weight:800;font-size:22px;letter-spacing:-.01em}
+.grid__sep span{color:var(--mute);font-size:14px}
 .prod{display:flex;flex-direction:column;text-decoration:none;color:inherit;animation:entra .3s ease both}
 @keyframes entra{from{opacity:0;transform:translateY(6px)}}
 .prod__img{position:relative;aspect-ratio:4/5;border-radius:20px;overflow:hidden;background:var(--bg2)}

@@ -6,6 +6,19 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
   const norm = (s) => String(s ?? "").toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "");
+  // Para quién es cada prenda: "mujer", "hombre" o "unisex".
+  // Si la marca es solo de mujer u hombre, manda la marca; en las unisex se mira el tipo de prenda y el nombre.
+  const RE_MUJER = /\b(vestido|pollera|falda|skort|body|bodys|bodie|corset|corse|bralette|bustier|strapless|halter|blusa|crop|baby ?tee|babytee|minifalda|bikini|calza|mujer|dama|woman|women|womens|girls?)s?\b/;
+  const RE_HOMBRE = /\b(hombre|caballero|men|mens|boxers?)\b/;
+  function genero(p, m) {
+    if (m.publico === "mujer" || m.publico === "hombre") return m.publico;
+    if (p.c === "vestidos" || p.c === "tops") return "mujer";
+    const n = norm(p.n);
+    if (p.c === "accesorios") return /\b(cartera|bandolera de mujer)s?\b/.test(n) ? "mujer" : "unisex";
+    if (RE_MUJER.test(n)) return "mujer";
+    if (RE_HOMBRE.test(n)) return "hombre";
+    return "unisex";
+  }
   const pesos = (n) => "$" + Math.round(n).toLocaleString("es-AR");
   const store = {
     get(k, d) { try { const v = localStorage.getItem(k); return v == null ? d : JSON.parse(v); } catch { return d; } },
@@ -120,7 +133,7 @@
     if (sin !== "cats" && estado.cats.size && !estado.cats.has(p.c)) return false;
     if (sin !== "talles" && estado.talles.size && !p._tt.some((t) => estado.talles.has(t))) return false;
     if (sin !== "marcas" && estado.marcas.size && !estado.marcas.has(p.m)) return false;
-    if (sin !== "para" && estado.para && m.publico !== estado.para && m.publico !== "unisex") return false;
+    if (sin !== "para" && estado.para && p._g !== estado.para && p._g !== "unisex") return false;
     if (sin !== "estilos" && estado.estilos.size && !estado.estilos.has(m.estilo)) return false;
     if (sin !== "ofertas" && estado.ofertas && !p.a) return false;
     if (sin !== "nuevos" && estado.nuevos && !p._nuevo) return false;
@@ -192,7 +205,7 @@
     const cCats = contar("cats", (p) => p.c);
     const cTalles = contar("talles", (p) => p._tt);
     const cMarcas = contar("marcas", (p) => p.m);
-    const cPara = contar("para", (p) => MARCA[p.m].publico);
+    const cPara = contar("para", (p) => p._g);
     const cEst = contar("estilos", (p) => MARCA[p.m].estilo);
     const cOf = contar("ofertas", (p) => (p.a ? "si" : "no"));
     const cNu = contar("nuevos", (p) => (p._nuevo ? "si" : "no"));
@@ -248,8 +261,18 @@
 
   function render({ filtros = true, reset = true } = {}) {
     if (reset) mostrar = POR_PAGINA;
-    const lista = ordenar(PRODS.filter((p) => pasa(p)));
-    $("#grid").innerHTML = lista.slice(0, mostrar).map(prodHTML).join("");
+    // Con "Mujer" u "Hombre": primero lo que es de ese lado y después, separado, lo unisex
+    let lista, corte = -1;
+    if (estado.para) {
+      const todos = PRODS.filter((p) => pasa(p));
+      const propios = ordenar(todos.filter((p) => p._g === estado.para));
+      const unisex = ordenar(todos.filter((p) => p._g !== estado.para));
+      lista = propios.concat(unisex);
+      if (propios.length && unisex.length) corte = propios.length;
+    } else lista = ordenar(PRODS.filter((p) => pasa(p)));
+    const tarjetas = lista.slice(0, mostrar).map(prodHTML);
+    if (corte >= 0 && corte < tarjetas.length) tarjetas.splice(corte, 0, `<div class="grid__sep"><b>También unisex</b><span>De marcas unisex, sirven para cualquiera.</span></div>`);
+    $("#grid").innerHTML = tarjetas.join("");
     $("#vacio").hidden = lista.length > 0;
     $("#ver-mas").hidden = lista.length <= mostrar;
     $("#ver-mas").textContent = `Ver más prendas (${lista.length - mostrar} más)`;
@@ -626,6 +649,7 @@
       PRODS = prods.productos.filter((p) => MARCA[p.m] && DATA.prendas[p.c]).map((p) => ({
         ...p,
         _off: p.a ? Math.round((1 - p.p / p.a) * 100) : 0,
+        _g: genero(p, MARCA[p.m]),
         _tt: [...new Set(p.t.flatMap((t) => t.split("/")))], // "M/L" cuenta como M y como L
         _nuevo: !!(p.f && p.f >= limite && p.f > (INICIO[p.m] || "")), // apareció en los últimos días (y no es el catálogo inicial)
         _txt: norm([p.n, MARCA[p.m].nombre, DATA.prendas[p.c], ALIAS[p.c] || "", DATA.estilos[MARCA[p.m].estilo]?.nombre || ""].join(" "))
